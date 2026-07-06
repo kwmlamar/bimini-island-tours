@@ -508,6 +508,15 @@
             return;
         }
 
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            form.Email.style.borderColor = '#ef4444';
+            form.Email.focus();
+            alert('Please enter a valid email address.');
+            return;
+        }
+        form.Email.style.borderColor = '';
+
         submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
         const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
         const subject = `Tour Booking: ${name} — ${tour}`;
