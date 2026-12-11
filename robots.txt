@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /svg_preview.html
+
+Sitemap: https://tourbimini.com/sitemap.xml
