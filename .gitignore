@@ -9,3 +9,7 @@ skills/
 !.agents/
 !.gitignore
 !.github/
+
+# Cloudflare local secrets
+.dev.vars
+.wrangler/
