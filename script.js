@@ -408,3 +408,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+/* ── Accessibility helpers (site audit fixes) ── */
+document.addEventListener('DOMContentLoaded', () => {
+    // Warn screen-reader users when a link opens a new tab
+    document.querySelectorAll('a[target="_blank"]').forEach(a => {
+        if (a.querySelector('.sr-only')) return;
+        const note = document.createElement('span');
+        note.className = 'sr-only';
+        note.textContent = ' (opens in a new tab)';
+        a.appendChild(note);
+    });
+
+    // Pause / play control for the scrolling reviews
+    const pauseBtn = document.getElementById('reviewsPause');
+    const marquee  = document.querySelector('.reviews-marquee-outer');
+    if (pauseBtn && marquee) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const set = paused => {
+            marquee.classList.toggle('is-paused', paused);
+            pauseBtn.setAttribute('aria-pressed', String(paused));
+            pauseBtn.textContent = paused ? 'Play reviews' : 'Pause reviews';
+        };
+        set(reduce);
+        pauseBtn.addEventListener('click', () => set(!marquee.classList.contains('is-paused')));
+    }
+});
